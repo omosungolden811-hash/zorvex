@@ -15,7 +15,31 @@
 @media(max-width:850px){.hero{grid-template-columns:1fr;padding-top:55px;gap:20px}.hero-art{min-height:340px}.hero-photo{inset:10px 20px 20px 20px}.games{grid-template-columns:repeat(2,1fr)}.about-grid,.contact-grid{grid-template-columns:1fr}.about-grid img{height:280px}}
 @media(max-width:600px){.wrap{width:min(100% - 28px,1160px)}.nav{height:66px}.navlinks{display:none;position:absolute;top:65px;left:0;right:0;background:var(--panel);padding:20px;flex-direction:column;border-bottom:1px solid var(--line)}.navlinks.open{display:flex}.menu-btn{display:block}.navright .btn{display:none}h1{letter-spacing:-3px;font-size:3.55rem}.hero{padding:45px 0 35px}.hero-art{min-height:280px}.float-card{padding:11px 13px}.section{padding:54px 0}.section-head{align-items:start;flex-direction:column}.games{grid-template-columns:1fr}.game-image{height:205px}.stats{grid-template-columns:1fr 1fr}.stats .stat:last-child{grid-column:1/-1}.play-zone{padding:20px}.memory-grid{gap:7px}.memory-tile{font-size:1.35rem}}
 </style>
-</head>
+
+<style>
+/* ZORVEX arcade refresh */
+:root{--accent:#7cf7d4;--purple:#9b8cff;--pink:#ff83b8}
+body{background:radial-gradient(ellipse at 15% 0%,#273b4b55,transparent 38%),var(--bg)}
+.nav{border-bottom-color:#7cf7d422}.brand{letter-spacing:-1.4px}.brand span:first-child{color:var(--accent)}
+.hero{padding-top:88px}.hero h1{letter-spacing:-5.5px}.hero-art:before{content:"";position:absolute;width:260px;height:260px;border-radius:50%;background:#7cf7d422;filter:blur(65px);right:8%;top:15%}
+.hero-photo{border:1px solid #ffffff22}.float-card{backdrop-filter:blur(12px)}
+.game-card{box-shadow:0 12px 35px #0002}.game-card:hover{box-shadow:0 22px 50px #0004;transform:translateY(-7px) scale(1.01)}
+.game-image{height:155px}.game-image:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,#10101488)}
+.game-body{padding:17px}.game-body p{min-height:55px}
+.game-count{display:inline-flex;align-items:center;gap:8px;padding:9px 13px;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--accent);font-weight:800;font-size:.8rem}
+.filters{gap:7px}.chip{font-size:.82rem;padding:10px 14px}
+#playZone{background:linear-gradient(145deg,var(--panel),color-mix(in srgb,var(--panel) 80%,#7cf7d4 20%));box-shadow:var(--shadow)}
+#arcadeStage{margin-top:20px;padding:22px;border:1px solid var(--line);border-radius:20px;background:var(--bg)}
+#arcadeStage .arcade-prompt{font:700 clamp(1.35rem,3vw,2rem) "Space Grotesk";margin:14px 0}
+.arcade-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:650px}
+.arcade-option{border:1px solid var(--line);border-radius:14px;background:var(--panel2);color:var(--text);padding:15px;font-weight:800;min-height:54px}
+.arcade-option:hover{border-color:var(--accent);transform:translateY(-2px)}
+.arcade-option.correct{background:#1e684d;color:white;border-color:#1e684d}.arcade-option.wrong{background:#75354a;color:white;border-color:#75354a}
+.arcade-top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:.9rem}
+.arcade-progress{height:7px;border-radius:99px;background:var(--panel2);overflow:hidden;margin:14px 0}.arcade-progress span{display:block;height:100%;width:0;background:var(--accent);transition:width .25s}
+#arcadeFeedback{min-height:25px;color:var(--accent);font-weight:800;margin:14px 0}
+@media(max-width:600px){.hero{padding-top:54px}.hero h1{letter-spacing:-3px}.game-image{height:145px}.arcade-options{grid-template-columns:1fr 1fr}#arcadeStage{padding:16px}}
+</style>\n</head>
 <body>
 <header class="nav wrap">
   <a class="brand" href="#home">ZORVEX<span>.</span></a>
@@ -28,8 +52,8 @@
  <div class="hero-art"><div class="hero-photo"><img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=1200&q=85" alt="Colorful gaming setup"></div><div class="float-card one"><strong>3 mini games</strong><small>Zero boring minutes</small></div><div class="float-card two"><strong>∞ replay value</strong><small>Your next high score awaits</small></div></div>
 </section>
 <section class="section wrap" id="games">
- <div class="section-head"><div><div class="eyebrow">PICK YOUR PLAY</div><h2>Choose your challenge.</h2><p>Find your next little obsession.</p></div><span style="color:var(--muted);font-size:.85rem">03 GAMES AVAILABLE</span></div>
- <div class="game-tools"><div class="search"><input id="searchInput" type="search" placeholder="Search games..." aria-label="Search games"></div><div class="filters"><button class="chip active" data-filter="all">All games</button><button class="chip" data-filter="arcade">Arcade</button><button class="chip" data-filter="brain">Brain</button><button class="chip" data-filter="memory">Memory</button></div></div>
+ <div class="section-head"><div><div class="eyebrow">PICK YOUR PLAY</div><h2>Choose your challenge.</h2><p>Find your next little obsession.</p></div><span class="game-count">✦ 120+ PLAYABLE CHALLENGES</span></div>
+ <div class="game-tools"><div class="search"><input id="searchInput" type="search" placeholder="Search games..." aria-label="Search games"></div><div class="filters"><button class="chip active" data-filter="all">All games</button><button class="chip" data-filter="arcade">Arcade</button><button class="chip" data-filter="brain">Brain</button><button class="chip" data-filter="memory">Memory</button><button class="chip" data-filter="reflex">Reflex</button><button class="chip" data-filter="words">Words</button><button class="chip" data-filter="numbers">Numbers</button><button class="chip" data-filter="puzzle">Puzzle</button></div></div>
  <div class="games" id="gameCards">
   <article class="game-card" data-name="tap rush click fast arcade" data-category="arcade"><div class="game-image"><img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=900&q=80" alt="Retro arcade gaming"><span class="tag">ARCADE</span></div><div class="game-body"><h3>Tap Rush</h3><p>How many taps can you land before the clock runs out? No pressure. Okay, a little pressure.</p><div class="game-meta"><span>⏱ 10 seconds</span><button class="play-link" data-open="tap">Play game ↗</button></div></div></article>
   <article class="game-card" data-name="quick quiz trivia brain questions" data-category="brain"><div class="game-image"><img src="https://images.unsplash.com/photo-1509228468518-180dd4864904?auto=format&fit=crop&w=900&q=80" alt="Notebook and puzzle"><span class="tag">BRAIN</span></div><div class="game-body"><h3>Quick Quiz</h3><p>Five quick questions. Prove your brain has more than 2% battery left.</p><div class="game-meta"><span>🧠 5 questions</span><button class="play-link" data-open="quiz">Play game ↗</button></div></div></article>
@@ -80,5 +104,52 @@ $("#memoryAgain").onclick=startMemory;
 // Contact demo: local-only feedback, no network submission
 $("#contactForm").addEventListener("submit",e=>{e.preventDefault();const name=$("#contactName").value.trim();if(!name||!$("#contactEmail").checkValidity()||!$("#contactMessage").value.trim())return;$("#contactMsg").textContent=`Thanks, ${name}! Your message is ready — this demo doesn't send it to a server.`;e.target.reset();toast("Message received locally!")});
 </script>
-</body>
+
+<script>
+(()=>{
+const themes=["Neon","Pixel","Cosmic","Turbo","Crystal","Shadow","Retro","Hyper","Chill","Galaxy","Prism","Arcade"];
+const modes=[
+{key:"numbers",name:"Number Dash",desc:"Solve a fast number challenge.",cat:"numbers"},
+{key:"words",name:"Word Scramble",desc:"Unscramble a word before the next round.",cat:"words"},
+{key:"memory",name:"Memory Flash",desc:"Remember the pattern and pick the right answer.",cat:"memory"},
+{key:"reflex",name:"Quick Reflex",desc:"Choose the correct target as fast as you can.",cat:"reflex"},
+{key:"puzzle",name:"Odd One Out",desc:"Spot the item that doesn't belong.",cat:"puzzle"},
+{key:"brain",name:"Brain Blitz",desc:"A quick logic question for your brain.",cat:"brain"},
+{key:"arcade",name:"Color Clash",desc:"Match the color name to its color.",cat:"arcade"},
+{key:"numbers",name:"Higher or Lower",desc:"Compare values and choose the bigger one.",cat:"numbers"},
+{key:"words",name:"Letter Logic",desc:"Find the missing letter in a word.",cat:"words"},
+{key:"memory",name:"Sequence Snap",desc:"Study a short sequence and answer.",cat:"memory"}
+];
+const catalog=[];
+themes.forEach((theme,ti)=>modes.forEach((mode,mi)=>catalog.push({id:ti*10+mi,title:mode.name+" · "+theme,desc:mode.desc+" "+theme+" edition.",cat:mode.cat,mode:mi,theme,art:ti})));
+const cards=document.querySelector("#gameCards");
+const images=["photo-1511512578047-dfb367046420","photo-1550745165-9bc0b252726f","photo-1612287230202-1ff1d85d1bdf","photo-1518709268805-4e9042af9f23","photo-1518770660439-4636190af475","photo-1493711662062-fa541adb3fc8"];
+cards.innerHTML=catalog.map(g=>'<article class="game-card" data-name="'+(g.title+" "+g.desc).toLowerCase()+'" data-category="'+g.cat+'"><div class="game-image"><img loading="lazy" src="https://images.unsplash.com/'+images[g.art%images.length]+'?auto=format&fit=crop&w=800&q=75" alt="Arcade game artwork"><span class="tag">'+g.cat.toUpperCase()+'</span></div><div class="game-body"><h3>'+g.title+'</h3><p>'+g.desc+'</p><div class="game-meta"><span>✦ Challenge '+String(g.id+1).padStart(3,"0")+'</span><button class="play-link" data-zplay="'+g.id+'">Play game ↗</button></div></div></article>').join("");
+const count=document.querySelector(".game-count");if(count)count.textContent="✦ "+catalog.length+" PLAYABLE CHALLENGES";
+let filter="all";
+function filterList(){const q=document.querySelector("#searchInput").value.toLowerCase().trim();let n=0;document.querySelectorAll(".game-card").forEach(c=>{const ok=(filter==="all"||c.dataset.category===filter)&&c.dataset.name.includes(q);c.classList.toggle("hidden",!ok);if(ok)n++});let empty=document.querySelector("#noGames");if(!n&&!empty)cards.insertAdjacentHTML("beforeend",'<div class="empty" id="noGames">No matches. Try another search.</div>');if(n&&empty)empty.remove()}
+document.querySelectorAll(".chip").forEach(b=>b.addEventListener("click",()=>{filter=b.dataset.filter;document.querySelectorAll(".chip").forEach(x=>x.classList.toggle("active",x===b));filterList()}));
+document.querySelector("#searchInput").addEventListener("input",filterList);
+const zone=document.querySelector("#playZone");
+zone.insertAdjacentHTML("beforeend",'<div id="arcadeStage" class="hidden"><div class="arcade-top"><span id="arcadeName">ZORVEX challenge</span><span id="arcadeScore">Score: 0</span><span id="arcadeRound">Round 1 / 5</span></div><div class="arcade-progress"><span id="arcadeBar"></span></div><div class="arcade-prompt" id="arcadePrompt"></div><div class="arcade-options" id="arcadeOptions"></div><div id="arcadeFeedback" aria-live="polite"></div><button class="btn secondary" id="arcadeNext" disabled>Next round →</button></div>');
+const $=s=>document.querySelector(s);
+let current=null,round=0,score=0,answer=null,locked=false;
+const shuffle=a=>a.sort(()=>Math.random()-.5);
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+function challenge(mode){
+let q,opts,correct;
+if(mode===0||mode===7){let a=2+Math.floor(Math.random()*18),b=2+Math.floor(Math.random()*15),op=mode===7?"+":pick(["+","-","×"]);if(op==="-"&&b>a)[a,b]=[b,a];correct=op==="+"?a+b:op==="-"?a-b:a*b;q=mode===7?"Which is greater: "+a+" or "+b+"?":"Solve: "+a+" "+op+" "+b; if(mode===7)correct=Math.max(a,b);opts=shuffle([correct,correct+2,Math.max(0,correct-3),correct+5]);}
+else if(mode===1||mode===8){const words=["PLANET","GARDEN","ROCKET","PUZZLE","SILVER","ORANGE","CASTLE","BUTTON","STREAM","POCKET"];let w=pick(words),scr=shuffle(w.split("")).join("");if(scr===w)scr=w.slice(1)+w[0];correct=mode===1?w:w[Math.floor(Math.random()*w.length)];q=mode===1?"Unscramble this word: "+scr:"Which letter is missing? "+w.replace(correct,"_");opts=shuffle(mode===1?[w,"GAMING","POCKET","PLANET"].filter((v,i,a)=>a.indexOf(v)===i):[correct,...shuffle("ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("")).slice(0,3)]);}
+else if(mode===2||mode===9){let seq=Array.from({length:4},()=>Math.floor(Math.random()*8)+1);correct=seq[seq.length-1];q=mode===2?"Remember this sequence: "+seq.join(" · ")+" — which number was last?":"What came third in this sequence: "+seq.join(" · ")+"?";if(mode===9)correct=seq[2];opts=shuffle([correct,...Array.from({length:3},()=>Math.floor(Math.random()*8)+1)]);}
+else if(mode===3){correct=pick(["⚡","🚀","🎯","💎"]);q="Quick reflex: select the "+({ "⚡":"lightning","🚀":"rocket","🎯":"target","💎":"diamond"}[correct]);opts=shuffle(["⚡","🚀","🎯","💎"]);}
+else if(mode===4){const groups=[["apple","banana","grape","carrot"],["bus","train","plane","pillow"],["circle","square","triangle","blue"],["piano","guitar","drum","spoon"]];let g=pick(groups);correct=g[g.length-1];q="Which one does not belong?";opts=shuffle(g);}
+else if(mode===5){const qs=[["How many minutes are in an hour?",["30","45","60","90"],"60"],["Which shape has 3 sides?",["Square","Triangle","Circle","Hexagon"],"Triangle"],["What comes next: 2, 4, 6, ?",["7","8","9","10"],"8"],["Which is a mammal?",["Shark","Dolphin","Trout","Octopus"],"Dolphin"]];[q,opts,correct]=pick(qs);opts=shuffle([...opts]);}
+else{const names=["RED","BLUE","GREEN","YELLOW"];correct=pick(names);q="Tap the color word: "+correct;opts=shuffle(names);}
+return {q,opts,correct};
+}
+function launch(id){current=catalog[id];round=0;score=0;locked=false;$("#gameWelcome").classList.add("hidden");document.querySelectorAll(".game-screen").forEach(x=>x.classList.remove("active"));$("#arcadeStage").classList.remove("hidden");$("#arcadeName").textContent=current.title;$("#playZone").scrollIntoView({behavior:"smooth",block:"center"});nextRound()}
+function nextRound(){if(round>=5){$("#arcadePrompt").textContent="Challenge complete!";$("#arcadeOptions").innerHTML="";$("#arcadeFeedback").textContent="Final score: "+score+" / 5"+(score===5?" — perfect run!":" — give it another go!");$("#arcadeNext").textContent="Play again ↻";$("#arcadeNext").disabled=false;$("#arcadeNext").onclick=()=>launch(current.id);$("#arcadeRound").textContent="Finished";$("#arcadeBar").style.width="100%";return}locked=false;answer=challenge(current.mode);$("#arcadePrompt").textContent=answer.q;$("#arcadeOptions").innerHTML=answer.opts.map(v=>'<button class="arcade-option">'+v+'</button>').join("");$("#arcadeScore").textContent="Score: "+score;$("#arcadeRound").textContent="Round "+(round+1)+" / 5";$("#arcadeBar").style.width=(round/5*100)+"%";$("#arcadeFeedback").textContent="";$("#arcadeNext").disabled=true;$("#arcadeNext").textContent="Next round →";$("#arcadeNext").onclick=()=>{round++;nextRound()};document.querySelectorAll(".arcade-option").forEach(b=>b.onclick=()=>{if(locked)return;locked=true;const ok=b.textContent===String(answer.correct);if(ok){score++;b.classList.add("correct");$("#arcadeFeedback").textContent="Correct! Nice one."; }else{b.classList.add("wrong");$("#arcadeFeedback").textContent="Not quite — answer: "+answer.correct;document.querySelectorAll(".arcade-option").forEach(x=>{if(x.textContent===String(answer.correct))x.classList.add("correct")})}$("#arcadeScore").textContent="Score: "+score;$("#arcadeNext").disabled=false;});}
+cards.addEventListener("click",e=>{const b=e.target.closest("[data-zplay]");if(b)launch(+b.dataset.zplay)});
+})();
+</script>\n</body>
 </html>
